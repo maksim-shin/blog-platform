@@ -1,0 +1,95 @@
+.article_container {
+  box-sizing: border-box;
+  width: 800px;
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+.article_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user_block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.user_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user_logo {
+  width: 16px;
+}
+.user_name {
+  font-family: Source Sans Pro;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  color: #5cb85c;
+}
+.created_time {
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12.8px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #aaaaaa;
+}
+
+.likes_block {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+  justify-content: space-between;
+}
+
+.article_likes {
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12.8px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #5cb85c;
+}
+
+.article_title {
+  font-family: Titillium Web;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+}
+.article_subtitle {
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #aaaaaa;
+  margin: 0;
+}

@@ -1,0 +1,33 @@
+.loading_container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 80px auto;
+}
+
+.loading_icon {
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+ .loading_container p{
+    font-family: Titillium Web;
+font-weight: 400;
+font-style: Regular;
+font-size: 32px;
+line-height: 100%;
+letter-spacing: 0%;
+color: #61BB61;
+;
+
+ }
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

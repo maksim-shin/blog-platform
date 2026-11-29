@@ -1,0 +1,30 @@
+.tags_container {
+  box-sizing: border-box;
+  width: 800px;
+  height: 88px;
+  margin: 20px auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+}
+
+.tags_title {
+  font-family: Titillium Web;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  margin: 0;
+}
+.tags_list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
