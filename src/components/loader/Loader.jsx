@@ -1,6 +1,6 @@
 import React from 'react'
 import './Loader.css'
-import loading_icon from '../assets/refresh.svg'
+import loading_icon from '../../assets/refresh.svg'
 
 
 const Loader = () => {

@@ -1,9 +1,9 @@
 import React from 'react'
 import './Article.css'
-import Tag from './Tag'
-import user_logo from '../assets/favorite.svg'
-import like_logo from '../assets/like_icon.svg'
+import user_logo from '../../assets/favorite.svg'
+import like_logo from '../../assets/like_icon.svg'
 import { format } from 'date-fns'
+import Tag from '../../components/tags/Tag'
 import { Link } from "react-router-dom";
 
 const Article = ({ item }) => {

@@ -1,8 +1,8 @@
 
 import './App.css'
 import {createBrowserRouter, RouterProvider} from 'react-router-dom'
-import HomePage from './pages/HomePage'
-import ArticlePage from './pages/ArticlePage'
+import HomePage from './pages/HomePage/HomePage'
+import ArticlePage from './pages/ArticlePage/ArticlePage'
 
 
 
