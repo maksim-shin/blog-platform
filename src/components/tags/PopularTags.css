@@ -1,7 +1,7 @@
 .tags_container {
   box-sizing: border-box;
   width: 800px;
-  height: 88px;
+  min-height: 80px;
   margin: 20px auto;
   padding: 16px;
   display: flex;
@@ -22,8 +22,9 @@
 .tags_list {
   display: flex;
   flex-direction: row;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
   list-style: none;
   margin: 0;
   padding: 0;
