@@ -73,6 +73,8 @@
   letter-spacing: 0%;
   vertical-align: middle;
   color: #5cb85c;
+  
+
 }
 
 .article_title {
@@ -92,4 +94,9 @@
   vertical-align: middle;
   color: #aaaaaa;
   margin: 0;
+}
+
+.article_title a {
+    text-decoration: none;
+    color: inherit;
 }

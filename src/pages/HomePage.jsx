@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
-import Banner from '../components/Banner'
-import Header from '../components/Header'
-import PopularTags from '../components/PopularTags'
+import Banner from '../components/banner/Banner'
+import Header from '../components/header/Header'
+import PopularTags from '../components/tags/PopularTags'
 import Article from '../components/Article'
-import Pagination from '../components/Pagination'
-import Loader from '../components/Loader'
+import Pagination from '../components/pagination/Pagination'
+import Loader from '../components/loader/Loader'
 
 
 const HomePage = () => {

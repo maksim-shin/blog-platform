@@ -20,9 +20,7 @@ function App() {
       path: "/articles/:slug",
       element: <ArticlePage />
     }
-  ], {
-    basename: '/blog-platform'
-  })
+  ])
   return (
     <>
     
