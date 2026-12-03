@@ -1,25 +1,23 @@
-import React, { useState, useEffect} from 'react'
+import React from 'react'
 import './PopularTags.css'
 import Tag from './Tag'
-import { getPopularTags } from '../../services/popularTags'
+import Loader from '../loader/Loader'
+import useFetch from '../../hooks/useFetch'
 
 const PopularTags = () => {
 
-  const [tags, setTags] = useState([])
-
-  useEffect(() => {
-    getPopularTags()
-    .then (tags => setTags(tags))
-  }, [])
-  
+  const {data, isLoading, error} = useFetch()
+   if (isLoading) {
+    return <Loader />
+   }else if (error) { 
+    return <p>Loading error</p>
+   }
   return (
     <section className='tags_container'>
       <h3 className='tags_title'>Popular Tags</h3>
       <ul className='tags_list'>
-        {tags.slice(0, 20).map(tag => 
-          <Tag tag={tag} />
-        )
-        }
+        {data.slice(0, 20).map(tag => <Tag key={tag} tag={tag} />
+        )}
       </ul>
     </section>
   )

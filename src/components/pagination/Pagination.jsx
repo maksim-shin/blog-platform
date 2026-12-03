@@ -29,7 +29,7 @@ const Pagination = ({ currentPage, setCurrentPage, pagesCount }) => {
         onClick={() => setCurrentPage(currentPage - 1)}>Prev
       </button>
 
-      <span className={currentPage >=8 ?'ellipsis' : 'no-ellipsis'}>...</span>
+      <span className={currentPage >= 8 ? 'ellipsis' : 'no-ellipsis'}>...</span>
 
       {pages.map((page) => {
         return <PaginationItem
@@ -39,7 +39,7 @@ const Pagination = ({ currentPage, setCurrentPage, pagesCount }) => {
           setCurrentPage={setCurrentPage} />
       })}
 
-      <span className={currentPage <= pagesCount - 7 ?'ellipsis' : 'no-ellipsis'}>...</span>
+      <span className={currentPage <= pagesCount - 7 ? 'ellipsis' : 'no-ellipsis'}>...</span>
 
       <button
         disabled={currentPage === pagesCount}

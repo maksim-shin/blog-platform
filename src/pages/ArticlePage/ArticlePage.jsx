@@ -6,35 +6,43 @@ import user_logo from '../../assets/favorite.svg'
 import { format } from 'date-fns';
 import Tag from '../../components/tags/Tag'
 import Loader from '../../components/loader/Loader'
+import useArticle from '../../hooks/useArticle';
 
 
 
 const ArticlePage = () => {
 
-  const [item, setItem] = useState(null)
   const { slug } = useParams()
-  console.log(slug);
-  const [isLoading, setIsLoading] = useState(true)
 
-  useEffect(() => {
-    const getArticle = async () => {
-      setIsLoading(true)
-      const response = await fetch(`https://realworld.habsida.net/api/articles/${slug}`)
-      const data = await response.json()
-      setItem(data.article)
-      setIsLoading(false)
-    }
-    getArticle()
-    
-  }, [slug])
+  const { data: item, isLoading, error } = useArticle(slug)
+
+  if (isLoading) {
+    return <Loader />
+  }
+
+  if (error) {
+    return <p>Loading error</p>
+  }
 
 
+  // useEffect(() => {
+  //   const getArticle = async () => {
+  //     setIsLoading(true)
+  //     const response = await fetch(`https://realworld.habsida.net/api/articles/${slug}`)
+  //     const data = await response.json()
+  //     setItem(data.article)
+  //     setIsLoading(false)
+  //   }
+  //   getArticle()
+
+  // }, [slug])
+
+console.log(item)
+console.log(item?.tagList)
   return (
     <>
       <Header />
-      
-      {isLoading ? <Loader /> :
-        <main className='article-container'>
+      <main className='article-container'>
 
         <div className='article-title'>
           <div className='article-title-content'>
@@ -59,9 +67,9 @@ const ArticlePage = () => {
 
           <div className='article-tags'>
             {item.tagList.map((tag) => {
-              return <Tag tag={tag} />
+              return <Tag key={tag} tag={tag} />
             })}
-            
+
           </div>
         </div>
 
@@ -77,9 +85,6 @@ const ArticlePage = () => {
         </div>
 
       </main>
-      }
-      
-
     </>
   )
 }
