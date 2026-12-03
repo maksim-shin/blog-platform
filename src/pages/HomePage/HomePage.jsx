@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Banner from '../../components/banner/Banner'
 import Header from '../../components/header/Header'
 import PopularTags from '../../components/tags/PopularTags'
-import Article from '../../components/article/Article'
+import ArticleCard from '../../components/article-card/ArticleCard'
 import Pagination from '../../components/pagination/Pagination'
 import Loader from '../../components/loader/Loader'
 import useArticlesList from '../../hooks/useArticlesList'
@@ -26,7 +26,7 @@ const HomePage = () => {
             {isLoading ? <Loader /> :
                 error ? <p>Unable to load articles. Please try again later.</p> :
                     articles.map((item) => {
-                        return <Article key={item.slug} item={item} />
+                        return <ArticleCard key={item.slug} article={item} />
                     })}
             <Pagination
                 currentPage={currentPage}

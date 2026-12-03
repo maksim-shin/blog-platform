@@ -19,7 +19,7 @@ const useArticle = (slug) => {
   }, [slug]);
 
   return {
-    data,
+    article: data,
     isLoading,
     error
   }
