@@ -6,6 +6,7 @@ import Tag from '../../components/tags/Tag'
 import Loader from '../../components/loader/Loader'
 import useArticle from '../../hooks/useArticle';
 import UserInfo from '../../components/user/UserInfo'
+import ReactMarkdown from 'react-markdown'
 
 
 
@@ -22,7 +23,7 @@ const ArticlePage = () => {
   if (error) {
     return <p>Loading error</p>
   }
-console.log('ArticlePage author:', article.author)
+  console.log('ArticlePage author:', article.author)
   return (
     <>
       <Header />
@@ -35,13 +36,16 @@ console.log('ArticlePage author:', article.author)
               {article.title}
             </h1>
             <UserInfo author={article.author}
-            createdAt={article.createdAt} />
+              createdAt={article.createdAt} />
           </div>
         </div>
 
         <div className='article-content'>
           <div className='article-subtitle'>
-            {article.description}
+            <ReactMarkdown>
+              {article.body}
+            </ReactMarkdown>
+            
           </div>
 
           <div className='article-tags'>
@@ -53,11 +57,11 @@ console.log('ArticlePage author:', article.author)
         </div>
 
         <div className='article-author'>
-        <UserInfo author={article.author}
+          <UserInfo author={article.author}
             createdAt={article.createdAt} />
           <button className='favorite-article-btn'>Favorite article</button>
         </div>
-    </main >
+      </main >
     </>
   )
 }
