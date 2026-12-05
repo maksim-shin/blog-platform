@@ -35,7 +35,9 @@ const ArticlePage = () => {
             <h1>
               {article.title}
             </h1>
-            <UserInfo author={article.author}
+            <UserInfo 
+              className='user_icon-border'
+              author={article.author}
               createdAt={article.createdAt} />
           </div>
         </div>

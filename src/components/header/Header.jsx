@@ -1,29 +1,44 @@
 import { useState } from 'react'
 import { Link } from "react-router-dom";
 import './Header.css'
+import new_post from '../../assets/write_post.svg'
+import settings from '../../assets/settings.svg'
+import profile from '../../assets/profile.svg'
 
 const Header = () => {
-    const [isLogged, setIsLogged] = useState(false);
+    const [isLogged, setIsLogged] = useState(true);
 
 
     return (
         <header className='header'>
 
             <div className='header_logo'>
-                <Link  className='link' to="/">Realworld Blog</Link>
+                <Link  className='link-title' to="/">Realworld Blog</Link>
             </div>
 
             {!isLogged ?
                 <nav className='guest_navigation'>
-                    <Link to="/" className='link'>Home</Link>
-                    <Link to="/home/login" className='link'>Sign In</Link>
-                    <Link to="/home/register" className='link'>Sign Up</Link>
+                    <Link to="/" className='nav-link'>Home</Link>
+                    <Link to="/sign-in" className='nav-link'>Sign In</Link>
+                    <Link to="/sign-up" className='nav-link'>Sign Up</Link>
                 </nav> :
                 <nav className='user_navigation'>
-                    <Link to="/" className='link'>Home</Link>
-                    <Link to="/home/new_post" className='link'>New Post</Link>
-                    <Link to="/home/settings" className='link'>Setting</Link>
-                    <Link to="/home/profile" className='link'>Profile</Link>
+                    <Link to="/" className='nav-link'>Home</Link>
+
+                    <Link to="/new_post" className='nav-link'>
+                        <img className='new_post_icon' src={new_post} alt="" />
+                        New Post
+                    </Link>
+
+                    <Link to="/settings" className='nav-link'>
+                        <img className='settings_icon' src={settings} alt="" />
+                        Setting
+                    </Link>
+
+                    <Link to="/profile" className='nav-link'>
+                        <img className='profile_icon' src={profile} alt="" />
+                        Profile
+                    </Link>
                 </nav>}
         </header>
     )
