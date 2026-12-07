@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useContext } from 'react'
+import { AuthContext } from '../../context/AuthContext';
 import { Link } from "react-router-dom";
 import './Header.css'
 import new_post from '../../assets/write_post.svg'
@@ -6,8 +7,8 @@ import settings from '../../assets/settings.svg'
 import profile from '../../assets/profile.svg'
 
 const Header = () => {
-    const [isLogged, setIsLogged] = useState(true);
 
+    const {user, setUser} = useContext(AuthContext)
 
     return (
         <header className='header'>
@@ -16,7 +17,7 @@ const Header = () => {
                 <Link  className='link-title' to="/">Realworld Blog</Link>
             </div>
 
-            {!isLogged ?
+            {!user ?
                 <nav className='guest_navigation'>
                     <Link to="/" className='nav-link'>Home</Link>
                     <Link to="/sign-in" className='nav-link'>Sign In</Link>

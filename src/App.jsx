@@ -1,17 +1,18 @@
 
 import './App.css'
-import {createBrowserRouter, RouterProvider} from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import HomePage from './pages/HomePage/HomePage'
 import ArticlePage from './pages/ArticlePage/ArticlePage'
 import SignUpPage from '../src/pages/SignUpPage/SignUpPage'
 import SignInPage from '../src/pages/SignInPage/SignInPage'
-
+import { AuthProvider } from './context/AuthContext'
 
 
 function App() {
-  
+
   const router = createBrowserRouter([
-    { path: "/",
+    {
+      path: "/",
       element: <HomePage />
     },
     {
@@ -34,8 +35,9 @@ function App() {
   ])
   return (
     <>
-    
-    <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </>
   )
 }
