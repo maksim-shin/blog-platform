@@ -8,10 +8,11 @@ const registerUser = async(userData) => {
       body: JSON.stringify(userData),
     },
   );
-  if (!response.ok) {
-    throw new Error("Register failed");
-  }
   const data = await response.json()
+  if (!response.ok) {
+    throw data;
+  }
+  
   return data;
 }
 

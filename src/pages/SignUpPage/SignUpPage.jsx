@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from '../../components/header/Header'
-import { useState, useContext } from 'react'
+import {  useContext } from 'react'
 import './SignUpPage.css'
 import registerUser from '../../services/registerUser'
 import { useNavigate } from 'react-router-dom'
@@ -12,20 +12,18 @@ import { useForm } from 'react-hook-form'
 
 const SignUpPage = () => {
 
-    const { register, 
-        handleSubmit: handleFormSubmit, 
-        formState: { errors },
-        getValues 
-    } = useForm()
-
-
-    const [error, setError] = useState('');
     const navigate = useNavigate();
     const { setUser } = useContext(AuthContext)
 
-    const handleRegister = async (data) => {
+    const { register,
+        handleSubmit: handleFormSubmit,
+        formState: { errors },
+        getValues,
+        setError
+    } = useForm()
 
-        setError('')
+    const handleRegister = async (data) => {
+        
         const userData = {
             user: {
                 username: data.username,
@@ -41,8 +39,19 @@ const SignUpPage = () => {
             navigate('/')
 
         } catch (error) {
-            setError(error.message)
-            console.log(error);
+            if (error?.errors?.body?.[0]?.includes('users.email')) {
+                setError('email', {
+                    type: 'server',
+                    message: 'Email is already registered.'
+                })
+            }
+
+            if (error?.errors?.body?.[0]?.includes('users.username')) {
+                setError('username', {
+                    type: 'server',
+                    message: 'Username is already taken.'
+                })
+            }
         }
     }
 
@@ -92,7 +101,7 @@ const SignUpPage = () => {
                         />
                         {errors.email && (<p className='error_msg'>{errors.email.message}</p>)}
                     </div>
-                    
+
 
 
                     <div className='input-error-wrapper'>
@@ -129,7 +138,7 @@ const SignUpPage = () => {
                                 },
                                 validate: (value) => {
                                     if (value !== getValues('password')) {
-                                       return 'Passwords do not match';
+                                        return 'Passwords do not match';
                                     }
                                     return true;
                                 }
