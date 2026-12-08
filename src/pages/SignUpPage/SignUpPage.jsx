@@ -12,7 +12,11 @@ import { useForm } from 'react-hook-form'
 
 const SignUpPage = () => {
 
-    const { register, handleSubmit: handleFormSubmit, formState: { errors } } = useForm()
+    const { register, 
+        handleSubmit: handleFormSubmit, 
+        formState: { errors },
+        getValues 
+    } = useForm()
 
 
     const [error, setError] = useState('');
@@ -21,10 +25,6 @@ const SignUpPage = () => {
 
     const handleRegister = async (data) => {
 
-        if (data.password !== data.confirmPassword) {
-            setError("Passwords do not match")
-            return;
-        }
         setError('')
         const userData = {
             user: {
@@ -46,56 +46,107 @@ const SignUpPage = () => {
         }
     }
 
-return (
-    <>
-        <Header />
-        <div className='main-container'>
-            <form
-                className='container'
-                onSubmit={handleFormSubmit(handleRegister)}>
-                <h1 className='title'>Sign Up</h1>
+    return (
+        <>
+            <Header />
+            <div className='main-container'>
+                <form
+                    className='container'
+                    onSubmit={handleFormSubmit(handleRegister)}>
+                    <h1 className='title'>Sign Up</h1>
 
-                <input type="text"
-                    {...register('username')}
-                    placeholder='Username'
-                    aria-label='Enter username'
-                    required
-                    minLength={3}
-                    maxLength={20} />
-
-                <input type="email"
-                    {...register('email')}
-                    placeholder='Email address'
-                    aria-label='Enter email address'
-                    required />
-
-                <input type="password"
-                    {...register('password')}
-                    placeholder='Password'
-                    aria-label='Enter password'
-                    required
-                    minLength={6}
-                    maxLength={20} />
-
-                <div className='input-error-wrapper'>
-                    <input type="password"
-                        {...register('confirmPassword')}
-                        placeholder='Repeat Password'
-                        aria-label='Repeat password'
-                        required />
-
-                    {error && <p className='error_msg'>{error}</p>}
-                </div>
+                    <div className='input-error-wrapper'>
+                        <input type="text"
+                            placeholder='Username'
+                            aria-label='Enter username'
+                            {...register('username', {
+                                required: {
+                                    value: true,
+                                    message: 'Username is required'
+                                },
+                                minLength: {
+                                    value: 3,
+                                    message: 'Minimum 3 characters'
+                                },
+                                maxLength: {
+                                    value: 20,
+                                    message: 'Maximum 20 characters'
+                                }
+                            })}
+                        />
+                        {errors.username && (<p className='error_msg'>{errors.username.message}</p>)}
+                    </div>
 
 
-                <button className='submit-btn' type='submit'>
-                    Sign Up
-                </button>
-            </form>
-        </div>
+                    <div className='input-error-wrapper'>
+                        <input type="email"
+                            placeholder='Email address'
+                            aria-label='Enter email address'
+                            {...register('email',
+                                {
+                                    required: {
+                                        value: true,
+                                        message: 'Email is required'
+                                    }
+                                })}
+                        />
+                        {errors.email && (<p className='error_msg'>{errors.email.message}</p>)}
+                    </div>
+                    
 
-    </>
-)
+
+                    <div className='input-error-wrapper'>
+                        <input type="password"
+                            placeholder='Password'
+                            aria-label='Enter password'
+                            {...register('password', {
+                                required: {
+                                    value: true,
+                                    message: 'Password is required'
+                                },
+                                minLength: {
+                                    value: 6,
+                                    message: 'Minimum 6 characters'
+                                },
+                                maxLength: {
+                                    value: 20,
+                                    message: 'Maximum 20 characters'
+                                }
+                            })}
+                        />
+                        {errors.password && (<p className='error_msg'>{errors.password.message}</p>)}
+                    </div>
+
+
+                    <div className='input-error-wrapper'>
+                        <input type="password"
+                            placeholder='Repeat Password'
+                            aria-label='Repeat password'
+                            {...register('confirmPassword', {
+                                required: {
+                                    value: true,
+                                    message: 'Field is required'
+                                },
+                                validate: (value) => {
+                                    if (value !== getValues('password')) {
+                                       return 'Passwords do not match';
+                                    }
+                                    return true;
+                                }
+                            })}
+                        />
+                        {errors.confirmPassword && <p className='error_msg'>{errors.confirmPassword.message}</p>}
+                    </div>
+
+
+                    <button className='submit-btn' type='submit'>
+                        Sign Up
+                    </button>
+                </form>
+            </div>
+
+        </>
+    )
 }
 
 export default SignUpPage
