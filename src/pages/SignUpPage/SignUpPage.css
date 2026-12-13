@@ -89,3 +89,29 @@ input {
   font-size: 14px;
   white-space: nowrap;
 }
+
+.submit-container{
+  width: 480px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.agreement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+
+  .agreement-checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+}
+

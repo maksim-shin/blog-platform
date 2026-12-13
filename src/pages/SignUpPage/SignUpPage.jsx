@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from '../../components/header/Header'
-import {  useContext } from 'react'
+import { useContext } from 'react'
 import './SignUpPage.css'
 import registerUser from '../../services/registerUser'
 import { useNavigate } from 'react-router-dom'
@@ -23,7 +23,7 @@ const SignUpPage = () => {
     } = useForm()
 
     const handleRegister = async (data) => {
-        
+
         const userData = {
             user: {
                 username: data.username,
@@ -33,9 +33,9 @@ const SignUpPage = () => {
         }
 
         try {
-            const data = await registerUser(userData)
-            localStorage.setItem('token', data.user.token)
-            setUser(data.user)
+            const responseData = await registerUser(userData)
+            localStorage.setItem('token', responseData.user.token)
+            setUser(responseData.user)
             navigate('/')
 
         } catch (error) {
@@ -96,8 +96,13 @@ const SignUpPage = () => {
                                     required: {
                                         value: true,
                                         message: 'Email is required'
+                                    },
+                                    pattern: {
+                                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                                        message: 'Invalid email address'
                                     }
-                                })}
+                                }
+                            )}
                         />
                         {errors.email && (<p className='error_msg'>{errors.email.message}</p>)}
                     </div>
@@ -118,8 +123,8 @@ const SignUpPage = () => {
                                     message: 'Minimum 6 characters'
                                 },
                                 maxLength: {
-                                    value: 20,
-                                    message: 'Maximum 20 characters'
+                                    value: 40,
+                                    message: 'Maximum 40 characters'
                                 }
                             })}
                         />
@@ -147,10 +152,27 @@ const SignUpPage = () => {
                         {errors.confirmPassword && <p className='error_msg'>{errors.confirmPassword.message}</p>}
                     </div>
 
+                    <div className='submit-container'>
+                        <div>
+                            <label className='agreement'>
+                                <input type="checkbox"
+                                    className='agreement-checkbox'
+                                    {...register('agreement', {
+                                        required: {
+                                            value: true,
+                                            message: 'You must accept the terms and conditions.'
+                                        }
+                                    })} />
+                                I agree to the processing of my personal data.
+                            </label>
+                            {errors.agreement && <p className='error_msg'>{errors.agreement.message}</p>}
+                        </div>
 
-                    <button className='submit-btn' type='submit'>
-                        Sign Up
-                    </button>
+                        <button className='submit-btn' type='submit'>
+                            Sign Up
+                        </button>
+                    </div>
+
                 </form>
             </div>
 

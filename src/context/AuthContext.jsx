@@ -6,13 +6,18 @@ const AuthContext = createContext()
 const AuthProvider = ({ children }) => {
 
     const [user, setUser] = useState(null)
+    const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
         const token = localStorage.getItem('token')
-        if (token) {
-            const getUser = async (token) => {
-                try {
-                    const response = await fetch('https://realworld.habsida.net/api/user', {
+        if (!token) {
+            setIsLoading(false)
+            return;
+        }
+
+        const getUser = async (token) => {
+            try {
+                const response = await fetch('https://realworld.habsida.net/api/user', {
                     headers: {
                         Authorization: `Token ${token}`
                     }
@@ -22,23 +27,24 @@ const AuthProvider = ({ children }) => {
                 }
                 const userData = await response.json()
                 setUser(userData.user)
-                } catch (error) {
-                    console.log(error);
-                    localStorage.removeItem('token')
-                }
+            } catch (error) {
+                console.log(error);
+                localStorage.removeItem('token')
+            } finally {
+                setIsLoading(false)
             }
-            getUser(token)
         }
-    },[])
 
+        getUser(token)
+    }, [])
 
     return (
-    <AuthContext.Provider value={{ user, setUser }}>
-        {children}
-    </AuthContext.Provider>
-)
+        <AuthContext.Provider value={{ user, setUser, isLoading }}>
+            {children}
+        </AuthContext.Provider>
+    )
 }
-   
+
 
 
 

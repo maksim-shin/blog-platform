@@ -9,11 +9,11 @@ const loginUser = async (userData) => {
         body: JSON.stringify(userData),
       },
     );
-
+    const data = await response.json();
   if (!response.ok) {
-    throw new Error("Login failed");
+    throw data;
   }
-  const data = await response.json();
+  
 
   return data;
 };

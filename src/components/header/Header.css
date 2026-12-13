@@ -57,3 +57,25 @@
   justify-content: center;
   cursor: pointer;
 }
+
+
+.logout-btn {
+  display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-family: Source Sans Pro;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-decoration: none;
+}
+
+.logout_icon{
+  width: 24px;
+  margin-left: 12px;
+
+}

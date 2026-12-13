@@ -1,77 +1,102 @@
-import React, { useState, useContext } from 'react'
+import React, { useContext } from 'react'
 import Header from '../../components/header/Header'
 import './SignInPage.css'
 import loginUser from '../../services/loginUser'
 import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../../context/AuthContext'
-
+import { useForm } from 'react-hook-form'
 
 
 const SignInPage = () => {
 
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  })
-  const {setUser} = useContext(AuthContext)
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    setError
+  } = useForm()
+
+
+  const { setUser } = useContext(AuthContext)
   const navigate = useNavigate()
 
-  const handleChange = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setFormData({
-      ...formData,
-      [name]: value
-  })
+
+
+  const handleLogin = async (data) => {
+
+    const userData = {
+      user: {
+        email: data.email,
+        password: data.password
+      }
+    }
+
+    try {
+      const responseData = await loginUser(userData)
+      localStorage.setItem('token', responseData.user.token)
+      setUser(responseData.user)
+      navigate('/')
+    } catch (error) {
+
+      setError('email', {
+        type: 'server',
+        message: 'Invalid email or password'
+      })
+    }
+
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const userData = {
-    user: {
-      email: formData.email,
-      password: formData.password
-    }
-  }
-    const data = await loginUser(userData)
-    console.log(data);
-    localStorage.setItem('token', data.user.token)
-    setUser(data.user)
-    navigate('/')
-  }
-  
-  
+
   return (
     <>
       <Header />
       <div className='main-container'>
-        <form 
+        <form
           className='container'
-          onSubmit={handleSubmit}>
+          onSubmit={handleSubmit(handleLogin)}>
           <h1 className='title'>Sign In</h1>
 
           <input type="email"
-            name='email'
-            value={formData.email}
+            {...register('email', {
+              required: {
+                value: true,
+                message: 'Email is required'
+              }
+            })}
             placeholder='Email'
             aria-label='Enter email'
-            onChange={handleChange}
           />
+          {errors.email && (
+  <p className="error_msg">{errors.email.message}</p>
+)}
+
 
           <input type="password"
-            name='password'
-            value={formData.password}
+            {...register('password', {
+              required: {
+                value: true,
+                message: 'Password is required'
+              }
+            })}
             placeholder='Password'
             aria-label='Enter password'
-            onChange={handleChange}
-           />
+          />
 
-          <button 
-            className='submit-btn' 
+<div className='msg-container'>
+{errors.email && (
+            <p className='error_msg'>{errors.email.message}</p>
+          )}
+          <button
+            className='submit-btn'
             type='submit'
           >
             Sign In
           </button>
+
+
+</div>
+          
+
         </form>
       </div>
     </>

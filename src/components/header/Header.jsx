@@ -1,20 +1,32 @@
 import { useContext } from 'react'
 import { AuthContext } from '../../context/AuthContext';
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import './Header.css'
 import new_post from '../../assets/write_post.svg'
 import settings from '../../assets/settings.svg'
 import profile from '../../assets/profile.svg'
+import logout from '../../assets/logout.svg'
 
 const Header = () => {
 
-    const {user, setUser} = useContext(AuthContext)
+    const { user, setUser, isLoading } = useContext(AuthContext)
+    const navigate = useNavigate()
+
+    const handleLogout = () => {
+        localStorage.removeItem('token')
+        setUser(null)
+        navigate('/')
+    }
+
+    if (isLoading) {
+        return null;
+    }
 
     return (
         <header className='header'>
 
             <div className='header_logo'>
-                <Link  className='link-title' to="/">Realworld Blog</Link>
+                <Link className='link-title' to="/">Realworld Blog</Link>
             </div>
 
             {!user ?
@@ -37,9 +49,17 @@ const Header = () => {
                     </Link>
 
                     <Link to="/profile" className='nav-link'>
-                        <img className='profile_icon' src={profile} alt="" />
-                        Profile
+                        <img className='profile_icon' src={user.image || profile} alt="" />
+                        {user.username}
                     </Link>
+
+                    <button className='logout-btn' onClick={handleLogout} >
+                        <img
+                            className='logout_icon'
+                            src={logout} alt=""
+                        />
+                        Log Out
+                    </button>
                 </nav>}
         </header>
     )
