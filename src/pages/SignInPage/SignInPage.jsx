@@ -13,8 +13,11 @@ const SignInPage = () => {
     register,
     handleSubmit,
     formState: { errors },
-    setError
-  } = useForm()
+    setError,
+    clearErrors
+  } = useForm({
+    mode: 'onSubmit'
+  })
 
 
   const { setUser } = useContext(AuthContext)
@@ -38,7 +41,7 @@ const SignInPage = () => {
       navigate('/')
     } catch (error) {
 
-      setError('email', {
+      setError('root', {
         type: 'server',
         message: 'Invalid email or password'
       })
@@ -56,46 +59,60 @@ const SignInPage = () => {
           onSubmit={handleSubmit(handleLogin)}>
           <h1 className='title'>Sign In</h1>
 
-          <input type="email"
-            {...register('email', {
-              required: {
-                value: true,
-                message: 'Email is required'
-              }
-            })}
-            placeholder='Email'
-            aria-label='Enter email'
-          />
-          {errors.email && (
-  <p className="error_msg">{errors.email.message}</p>
-)}
+
+          <div className='input-error-wrapper'>
+            <input type="email"
+              {...register('email', {
+                required: {
+                  value: true,
+                  message: 'Email is required'
+                },
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: 'Invalid email address'
+                },
+                onChange: () => clearErrors('root')
+              })}
+              placeholder='Email'
+              aria-label='Enter email' />
+            {errors.email && (
+              <p className="error_msg">{errors.email.message}</p>
+            )}
+          </div>
 
 
-          <input type="password"
-            {...register('password', {
-              required: {
-                value: true,
-                message: 'Password is required'
-              }
-            })}
-            placeholder='Password'
-            aria-label='Enter password'
-          />
+          <div className='input-error-wrapper'>
+            <input type="password"
+              {...register('password', {
+                required: {
+                  value: true,
+                  message: 'Password is required'
+                },
+                onChange: () => clearErrors('root')
+              })}
+              placeholder='Password'
+              aria-label='Enter password' />
 
-<div className='msg-container'>
-{errors.email && (
-            <p className='error_msg'>{errors.email.message}</p>
-          )}
-          <button
-            className='submit-btn'
-            type='submit'
-          >
-            Sign In
-          </button>
+            <div className='msg-container'>
+              {errors.password && (
+                <p className='error_msg'>{errors.password.message}</p>
+              )}
+              {errors.root && <p className='error_msg'>{errors.root.message}</p>}
+            </div>
+          </div>
+
+          <div className='server-error-msg'>
 
 
-</div>
-          
+            <button className='submit-btn' type='submit'>
+              Sign In
+            </button>
+          </div>
+
+
+
+
+
 
         </form>
       </div>
