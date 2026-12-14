@@ -5,6 +5,8 @@ import HomePage from './pages/HomePage/HomePage'
 import ArticlePage from './pages/ArticlePage/ArticlePage'
 import SignUpPage from '../src/pages/SignUpPage/SignUpPage'
 import SignInPage from '../src/pages/SignInPage/SignInPage'
+import Settings from '../src/pages/SettingsPage/Settings'
+import Profile from '../src/pages/ProfilePage/Profile'
 import { AuthProvider } from './context/AuthContext'
 
 
@@ -31,6 +33,14 @@ function App() {
       path: "/sign-up",
       element: <SignUpPage />
     },
+    {
+      path: "/settings",
+      element: <Settings />
+    },
+    {
+      path: "/profile",
+      element: <Profile />
+    }
 
   ])
   return (

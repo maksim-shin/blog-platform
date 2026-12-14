@@ -1,0 +1,56 @@
+.profile-header {
+  width: 100%;
+  min-height: 294px;
+  background: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.avatar-image {
+  width: 132px;
+  height: 132px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.user-name {
+  font-family: Titillium Web;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0%;
+  color: #ffffff;
+}
+
+.main-container {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.profile-tabs-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+.profile-tabs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 24px;
+}
+
+.nav-links {
+    text-decoration: none;
+    color: #aaaaaa;
+    padding: 24px 16px 10px  16px;
+    border-bottom: 3px solid #aaaaaa;
+}
+
+.nav-links.active {
+    color: #5cb85c;
+    border-bottom: 3px solid #5cb85c;
+}

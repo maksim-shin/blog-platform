@@ -66,16 +66,20 @@ input {
   text-align: center;
   vertical-align: middle;
 }
-.msg-container{
+.msg-container {
   width: 480px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   white-space: nowrap;
-
 }
 
-.error_msg{
+.server-error-msg {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+.error_msg {
   font-family: Source Sans Pro;
   font-size: 16px;
   color: red;

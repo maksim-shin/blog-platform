@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import UserInfo from '../user/UserInfo'
 
 const Article = ({ article }) => {
-    console.log('ArticleCard author:', article.author)
+
     return (
         <div className='article_container'>
             <div className='article_header'>
