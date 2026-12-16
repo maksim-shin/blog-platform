@@ -36,7 +36,7 @@ const SignInPage = () => {
 
     try {
       const responseData = await loginUser(userData)
-      localStorage.setItem('token', responseData.user.token)
+      localStorage.setItem('user', JSON.stringify(responseData.user))
       setUser(responseData.user)
       navigate('/')
     } catch (error) {

@@ -40,6 +40,10 @@ function App() {
     {
       path: "/profile",
       element: <Profile />
+    },
+    {
+      path: "/profile/:username",
+      element: <Profile />
     }
 
   ])

@@ -5,7 +5,7 @@ import Tag from '../tags/Tag'
 import { Link } from "react-router-dom";
 import UserInfo from '../user/UserInfo'
 
-const Article = ({ article }) => {
+const ArticleCard = ({ article }) => {
 
     return (
         <div className='article_container'>
@@ -38,4 +38,4 @@ const Article = ({ article }) => {
     )
 }
 
-export default Article  
+export default ArticleCard  

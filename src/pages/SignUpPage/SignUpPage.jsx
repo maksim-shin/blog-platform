@@ -34,7 +34,7 @@ const SignUpPage = () => {
 
         try {
             const responseData = await registerUser(userData)
-            localStorage.setItem('token', responseData.user.token)
+            localStorage.setItem('user', JSON.stringify(responseData.user))
             setUser(responseData.user)
             navigate('/')
 

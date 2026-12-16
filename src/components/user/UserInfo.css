@@ -37,7 +37,13 @@
   text-align: center;
   vertical-align: middle;
   color: #5cb85c;
+  text-decoration: none;
 }
+
+.user_name:hover {
+  text-decoration: none;
+}
+
 .created_time {
   font-family: Source Sans Pro;
   font-weight: 400;
