@@ -38,7 +38,7 @@ const Header = () => {
                 <nav className='user_navigation'>
                     <Link to="/" className='nav-link'>Home</Link>
 
-                    <Link to="/new_post" className='nav-link'>
+                    <Link to="/new-article" className='nav-link'>
                         <img className='new_post_icon' src={new_post} alt="" />
                         New Post
                     </Link>

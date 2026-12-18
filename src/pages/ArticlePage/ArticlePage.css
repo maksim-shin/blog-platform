@@ -47,8 +47,7 @@
 
   width: 100%;
   max-width: 800px;
-  padding: 24px 16px;
-  /* box-sizing: border-box; */
+  padding: 24px 0;
 }
 
 .article-tags {
@@ -59,7 +58,7 @@
 
   width: 100%;
   max-width: 800px;
-  padding: 24px 16px;
+  padding: 24px 0;
   box-sizing: border-box;
 }
 
@@ -86,4 +85,93 @@
 
 .favorite-article-btn:hover {
   transform: scale(1.05);
+}
+
+.author_page-container-btn {
+  display: flex;
+  gap: 10px;
+}
+.article_page-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-size: 12.8px;
+  width: fit-content;
+  height: 32px;
+  padding: 0 20px;
+  color: #5cb85c;
+  background-color: transparent;
+  border: 1px solid #5cb85c;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  text-decoration: none;
+}
+
+.article_page-delete-btn {
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-size: 12.8px;
+  width: fit-content;
+  height: 32px;
+  padding: 0 20px;
+  color: #bb6161;
+  background-color: transparent;
+  border: 1px solid #bb6161;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-size: 16px;
+  display: flex;
+  gap: 20px;
+  width: 400px;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-cancel-btn {
+  font-size: 12px;
+  width: fit-content;
+  height: 32px;
+  padding: 0 20px;
+  color: #5cb85c;
+  background-color: transparent;
+  border: 1px solid #5cb85c;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.modal-delete-btn {
+  font-size: 12px;
+  width: fit-content;
+  height: 32px;
+  padding: 0 20px;
+  color: #bb6161;
+  background-color: transparent;
+  border: 1px solid #bb6161;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
 }

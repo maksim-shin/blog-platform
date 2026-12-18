@@ -1,5 +1,5 @@
-
-import { useParams } from "react-router-dom";
+import React, { useContext, useState } from 'react'
+import { Link, useParams } from "react-router-dom";
 import Header from '../../components/header/Header'
 import './ArticlePage.css'
 import Tag from '../../components/tags/Tag'
@@ -7,14 +7,23 @@ import Loader from '../../components/loader/Loader'
 import useArticle from '../../hooks/useArticle';
 import UserInfo from '../../components/user/UserInfo'
 import ReactMarkdown from 'react-markdown'
+import { AuthContext } from '../../context/AuthContext';
+import deleteArticle from '../../services/deleteArticle';
+import { useNavigate } from 'react-router-dom';
+
 
 
 
 const ArticlePage = () => {
 
   const { slug } = useParams()
+  const { user } = useContext(AuthContext)
+  const navigate = useNavigate()
 
   const { article, isLoading, error } = useArticle(slug)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+
 
   if (isLoading) {
     return <Loader />
@@ -23,7 +32,17 @@ const ArticlePage = () => {
   if (error) {
     return <p>Loading error</p>
   }
-  console.log('ArticlePage author:', article.author)
+  const isAuthor = user?.username === article.author.username
+
+  const handleDelete = async () => {
+    try {
+      await deleteArticle(slug, user.token)
+      navigate('/')
+    } catch (error) {
+      console.log(error);
+
+    }
+  }
   return (
     <>
       <Header />
@@ -35,7 +54,7 @@ const ArticlePage = () => {
             <h1>
               {article.title}
             </h1>
-            <UserInfo 
+            <UserInfo
               className='user_icon-border'
               author={article.author}
               createdAt={article.createdAt} />
@@ -47,7 +66,7 @@ const ArticlePage = () => {
             <ReactMarkdown>
               {article.body}
             </ReactMarkdown>
-            
+
           </div>
 
           <div className='article-tags'>
@@ -61,7 +80,32 @@ const ArticlePage = () => {
         <div className='article-author'>
           <UserInfo author={article.author}
             createdAt={article.createdAt} />
-          <button className='favorite-article-btn'>Favorite article</button>
+          {!isAuthor && (<button className='favorite-article-btn'>Favorite article</button>)}
+          {isAuthor && (<div className='author_page-container-btn'>
+            <Link to={`/articles/${slug}/edit`}
+              className='article_page-edit-btn'>Edit</Link>
+
+            <button
+              onClick={() => { setIsModalOpen(true) }}
+              className='article_page-delete-btn'>Delete</button>
+          </div>)}
+
+          {isModalOpen && (
+            <div className="modal-overlay">
+              <div className="modal-container">
+                <p>Are you sure you want to delete this article?</p>
+
+                <button className='modal-cancel-btn' onClick={() => setIsModalOpen(false)}>
+                  Cancel
+                </button>
+
+                <button className='modal-delete-btn' onClick={handleDelete}>
+                  Delete
+                </button>
+              </div>
+            </div>
+          )}
+
         </div>
       </main >
     </>

@@ -1,4 +1,4 @@
-.tags_container {
+.popular-tags-container {
   box-sizing: border-box;
   width: 800px;
   min-height: 80px;
@@ -9,6 +9,14 @@
   gap: 12px;
   border: 1px solid #aaaaaa;
   border-radius: 8px;
+  .tags_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 }
 
 .tags_title {
@@ -19,13 +27,4 @@
   vertical-align: middle;
   margin: 0;
 }
-.tags_list {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 12px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
+ 

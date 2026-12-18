@@ -1,0 +1,137 @@
+.new-article-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 24px 10px;
+
+  font-family: Source Sans Pro;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12.8px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+}
+
+.body-input{
+  width: 100%;
+  height: 150px;
+  box-sizing: border-box;
+  resize: none;
+  margin-bottom: 20px;
+  padding: 10px;
+  border-color: #aaaaaa;
+  border-radius: 8px;
+  color: #333333;
+}
+
+
+.body-input::placeholder {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: #aaaaaa;
+  border-radius: 8px;
+  color: #333333;
+}
+
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+.tags-list {
+  display: contents;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.tags-list li {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  height: 20px;
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+  padding: 0 8px;
+  color: #aaaaaa;
+}
+
+
+.tag-input-container {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  width: 100px;
+  height: 20px;
+  box-sizing: border-box;
+
+  border: 1px solid #aaaaaa;
+  border-radius: 8px;
+  padding: 0 0 0 10px;
+  margin: 0;
+
+  color: #aaaaaa;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-weight: 600;
+  font-size: 12.8px;
+}
+
+
+.tag-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+
+  margin: 0;
+  padding: 0 4px;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.add-tag-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+ 
+
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.add-tag-btn:hover {
+  transform: scale(1.1);
+}
+
+.add-tag-btn:active {
+  transform: scale(0.85);
+}
+
+.add-tag-btn img {
+  width: 18px;
+  height: 18px;
+}

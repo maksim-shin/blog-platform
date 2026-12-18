@@ -13,7 +13,7 @@ const PopularTags = () => {
     return <p>Loading error</p>
    }
   return (
-    <section className='tags_container'>
+    <section className='popular-tags-container'>
       <h3 className='tags_title'>Popular Tags</h3>
       <ul className='tags_list'>
         {data.slice(0, 20).map(tag => <Tag key={tag} tag={tag} />

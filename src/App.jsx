@@ -7,13 +7,14 @@ import SignUpPage from '../src/pages/SignUpPage/SignUpPage'
 import SignInPage from '../src/pages/SignInPage/SignInPage'
 import Settings from '../src/pages/SettingsPage/Settings'
 import Profile from '../src/pages/ProfilePage/Profile'
+import WriteArticle from './pages/WriteArticlePage/WriteArticle'
 import { AuthProvider } from './context/AuthContext'
 
 
 function App() {
 
   const router = createBrowserRouter([
-    {
+    { 
       path: "/",
       element: <HomePage />
     },
@@ -44,7 +45,16 @@ function App() {
     {
       path: "/profile/:username",
       element: <Profile />
+    },
+    {
+      path: "/new-article",
+      element: <WriteArticle />
+    },
+    {
+      path: "/articles/:slug/edit",
+      element:  <WriteArticle />
     }
+
 
   ])
   return (
